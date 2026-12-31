@@ -1,10 +1,31 @@
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/isturiz/opencode-memo/main/assets/icon.png" alt="A smiling sticky note held by a red pin" width="128">
+
 # opencode-memo
 
-Persistent memory for **OpenCode V2 (2.7.0 or newer)**, in plain Markdown files.
+**Persistent memory for OpenCode. Your agent remembers.**
+
+[![npm](https://img.shields.io/npm/v/opencode-memo)](https://www.npmjs.com/package/opencode-memo)
+[![CI](https://github.com/isturiz/opencode-memo/actions/workflows/ci.yml/badge.svg)](https://github.com/isturiz/opencode-memo/actions/workflows/ci.yml)
+[![license](https://img.shields.io/github/license/isturiz/opencode-memo)](LICENSE)
+
+</div>
+
+An [OpenCode](https://opencode.ai) plugin that gives your coding agent a
+persistent memory across sessions, in plain Markdown files.
 
 The agent saves what will matter in a later session, such as your preferences,
 decisions and where things live, and finds it again next time. There is no
 database, no service and no extra model call.
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/isturiz/opencode-memo/main/assets/demo.png" alt="Two OpenCode sessions in the same project. In the first one the user mentions that deploys come from the release branch, and the agent saves it with memory_save. In a later one the user asks about pushing to main to deploy, and the agent reads that memory and answers to use the release branch instead." width="720">
+
+</div>
+
+It needs **OpenCode V2 (2.7.0 or newer)**.
 
 ## Installation
 
@@ -63,8 +84,24 @@ There are two memories:
 | `global` | `~/.opencode/memory` | Sessions in every project |
 
 Each memory is one Markdown file with a name, a description and a type
-(`feedback`, `project`, `reference` or `user`). `MEMORY.md` is the index, with
-one line per memory.
+(`feedback`, `project`, `reference` or `user`). This is the one from the image
+above:
+
+```markdown
+---
+name: deploy-from-release-branch
+description: "Deploys come from the release branch, never main; pushing main starts the nightly build."
+metadata:
+  type: project
+  originSessionId: ses_d3442f859ffe9b5nIeIIQ0fm0r
+  modified: 2026-12-31T10:54:55.569Z
+---
+
+- Deploy from the `release` branch, never from `main`.
+- Reason: a push to `main` starts the nightly build (stated by the user on 2026-12-31).
+```
+
+`MEMORY.md` is the index, with one line per memory.
 
 A session starts with both indexes in its instructions, and the agent opens a
 memory in full only when it needs it. What is saved during a session shows up in
