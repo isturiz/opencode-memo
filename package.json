@@ -1,0 +1,41 @@
+{
+  "name": "opencode-memo",
+  "version": "0.1.0",
+  "description": "Persistent memory for OpenCode V2 in plain Markdown files, per project and global.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isturiz/opencode-memo.git"
+  },
+  "homepage": "https://github.com/isturiz/opencode-memo#readme",
+  "bugs": {
+    "url": "https://github.com/isturiz/opencode-memo/issues"
+  },
+  "license": "MIT",
+  "keywords": ["opencode", "opencode-plugin", "memory", "markdown", "agent"],
+  "type": "module",
+  "packageManager": "pnpm@12.4.1",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm test && pnpm typecheck"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.7.0 <3"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": { "optional": true }
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.7.0",
+    "@types/bun": "1.4.2",
+    "typescript": "5.9.3"
+  }
+}
