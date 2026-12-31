@@ -8,15 +8,22 @@ database, no service and no extra model call.
 
 ## Installation
 
-Add the plugin to `~/.config/opencode/opencode.jsonc`, keeping your other
+```sh
+opencode plugin add opencode-memo@latest
+```
+
+Or add it to `~/.config/opencode/opencode.jsonc` yourself, keeping your other
 entries:
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["github:isturiz/opencode-memo#main"]
+  "plugins": ["opencode-memo@latest"]
 }
 ```
+
+With `@latest`, OpenCode installs new versions on its own. To stay on one
+version, use `opencode-memo@0.1.0`.
 
 Or point it to a local checkout with an absolute path:
 
