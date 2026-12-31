@@ -35,6 +35,24 @@ Or point it to a local checkout with an absolute path:
 
 Sessions opened after that have the memory.
 
+### Language
+
+By default the agent writes memories in the language you write in. To always use
+the same one, set `language` to its name:
+
+```jsonc
+{
+  "plugins": [
+    {
+      "package": "opencode-memo@latest",
+      "options": { "language": "English" }
+    }
+  ]
+}
+```
+
+The default is `"auto"`. Existing memories are not translated.
+
 ## How it works
 
 There are two memories:

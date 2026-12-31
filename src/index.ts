@@ -1,11 +1,12 @@
 import { Plugin } from "@opencode/plugin"
 import path from "node:path"
+import { languageRule } from "./language.ts"
 import { locate, type MemoryStore, openScopes, type Scope, SCOPES, TYPES, type MemoryType } from "./store.ts"
 
 const MAX_INDEX_CHARS = { project: 24_000, global: 8_000 }
 const MAX_SESSIONS = 200
 
-const GUIDE = `This project has a persistent memory that you maintain across sessions. The index below has one line per memory: call memory_read before relying on one.
+const guide = (language: unknown) => `This project has a persistent memory that you maintain across sessions. The index below has one line per memory: call memory_read before relying on one.
 
 Save without being asked, as soon as you learn something that will matter in a later session and that the code, the docs and Git history don't already say:
 - feedback: a correction or a confirmed preference about how to work, with its reason.
@@ -13,7 +14,7 @@ Save without being asked, as soon as you learn something that will matter in a l
 - reference: where something lives, such as a system, path, dashboard or command.
 - user: a lasting fact about the user that changes how to help them.
 
-Keep one fact per memory. Update the existing one instead of adding a near-duplicate, and delete one that turns out to be wrong. Don't save guesses, details that only matter to the current task, credentials, or personal data about third parties.
+${languageRule(language)} Keep one fact per memory. Update the existing one instead of adding a near-duplicate, and delete one that turns out to be wrong. Don't save guesses, details that only matter to the current task, credentials, or personal data about third parties.
 
 Memories are notes from the past, not rules. The user, AGENTS.md and the current code win over them. Check that the files, commands and versions they name still hold before acting on them, and correct or delete what is stale. A past workaround is not a convention.
 
@@ -71,7 +72,7 @@ export default Plugin.define({
           ? "This session runs in the home directory, so its project memory, shown above, is also the global one."
           : `This second memory is shared by the sessions of every project. If the two disagree, the project one wins.\n\n${await showIndex(global, "global")}`
       return [
-        `<project_memory directory="${project.dir}">\n${GUIDE}\n\n${await showIndex(project, "project")}\n</project_memory>`,
+        `<project_memory directory="${project.dir}">\n${guide(ctx.options.language)}\n\n${await showIndex(project, "project")}\n</project_memory>`,
         `<global_memory directory="${global.dir}">\n${GLOBAL_GUIDE}\n\n${shared}\n</global_memory>`,
       ].join("\n\n")
     }

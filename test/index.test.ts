@@ -16,6 +16,7 @@ type Tool = {
 const loadTools = async () => {
   const tools = new Map<string, Tool>()
   await plugin.setup({
+    options: {},
     session: { get: async () => ({ location: { directory } }), hook: async () => {} },
     permission: { assert: async () => {} },
     tool: {
