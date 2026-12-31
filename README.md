@@ -63,6 +63,9 @@ The agent saves on its own. You can also ask:
 - "Remember globally that I prefer pnpm."
 - "Forget what you saved about the old server."
 
+When it saves, you see a one-sentence summary, which is also the memory's line in
+the index. Click the call to read the whole memory.
+
 The files are yours to read and edit. If you change a description, or delete a
 file, update its line in `MEMORY.md` too.
 

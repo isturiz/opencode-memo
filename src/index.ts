@@ -21,6 +21,15 @@ The memory directory is private and ignored by Git: never commit it or add it wi
 
 const GLOBAL_GUIDE = `Save to the project memory by default. Use scope "global" only when the user asks for it, or for something that clearly holds in any project: how they like to work, or a fact about their computer and tools. When in doubt, use the project memory. The global index is loaded in every project, so never put client data there, or anything about the user's finances, family or health. When you save to it on your own initiative, say so in your reply.`
 
+// OpenCode shows every string, number and boolean argument of a plugin tool in full, but leaves lists out. The content is
+// a list so that the visible part of a save is its description.
+const contentInput = {
+  type: "array",
+  items: { type: "string" },
+  minItems: 1,
+  description:
+    "The memory in Markdown, as a list with one item per line and empty items for blank lines, with the reason behind it when it has one",
+}
 const nameInput = { type: "string", description: 'Short kebab-case name, without ".md"' }
 const scopeInput = {
   type: "string",
@@ -132,10 +141,11 @@ export default Plugin.define({
             scope: scopeInput,
             description: {
               type: "string",
-              description: "One line for the index: specific enough to know when to read the memory",
+              description:
+                "One plain sentence of about 100 characters for the index: specific enough to know when to read the memory",
             },
             type: { type: "string", enum: [...TYPES] },
-            content: { type: "string", description: "The memory in Markdown, with the reason behind it when it has one" },
+            content: contentInput,
             replace: { type: "boolean", description: "Replace an existing memory you have already read" },
           },
           required: ["name", "description", "type", "content"],
@@ -148,13 +158,17 @@ export default Plugin.define({
             scope?: Scope
             description: string
             type: MemoryType
-            content: string
+            content: string[]
             replace?: boolean
           }
           const scope = input.scope ?? "project"
           const { directory, stores } = await open(context.sessionID)
           await assertEdit(directory, stores[scope].file(input.name), context)
-          const outcome = await stores[scope].save({ ...input, sessionID: context.sessionID })
+          const outcome = await stores[scope].save({
+            ...input,
+            content: input.content.join("\n"),
+            sessionID: context.sessionID,
+          })
           return { content: `Memory "${input.name}" ${outcome} in the ${scope} scope.` }
         },
       })
