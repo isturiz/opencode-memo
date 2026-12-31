@@ -1,7 +1,7 @@
 {
   "name": "opencode-memo",
   "version": "0.1.0",
-  "description": "Persistent memory for OpenCode V2 in plain Markdown files, per project and global.",
+  "description": "OpenCode plugin that gives your coding agent persistent memory across sessions, in plain Markdown files.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/isturiz/opencode-memo.git"
@@ -11,7 +11,18 @@
     "url": "https://github.com/isturiz/opencode-memo/issues"
   },
   "license": "MIT",
-  "keywords": ["opencode", "opencode-plugin", "memory", "markdown", "agent"],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "persistent-memory",
+    "agent-memory",
+    "ai-memory",
+    "llm-memory",
+    "memory",
+    "coding-agent",
+    "ai-agents",
+    "markdown"
+  ],
   "type": "module",
   "packageManager": "pnpm@12.4.1",
   "exports": {
